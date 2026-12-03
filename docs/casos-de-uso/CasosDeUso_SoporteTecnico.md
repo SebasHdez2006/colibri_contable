@@ -18,7 +18,7 @@ Colibrí es una aplicación de escritorio conectada a PostgreSQL local. Esta esp
 ### CU-ST-02 Generar respaldo manual
 
 - **Actor:** Soporte Técnico.
-- **Precondición:** PostgreSQL disponible y `pg_dump` de PostgreSQL 18 instalado en `C:\Program Files\PostgreSQL\18\bin\pg_dump.exe`.
+- **Precondición:** PostgreSQL disponible y `pg_dump` de PostgreSQL 18 instalado en `C:\Program Files\PostgreSQL\18\bin\pg_dump.exe`. En el paquete portable esta ruta no existe (el `pg_dump` incluido está en `pgsql\bin\`), por lo que el respaldo requiere PostgreSQL 18 instalado o una copia manual de `%LOCALAPPDATA%\Colibri\pgsql\data` con la aplicación cerrada.
 - **Flujo:** Consultar la fecha del último respaldo registrado, confirmar la acción y solicitar el respaldo.
 - **Resultado:** `pg_dump` crea un archivo de respaldo en `~/.colibri/backups`; al completar el flujo se actualiza la fecha del último respaldo en el entorno técnico.
 - **Límite:** La ruta del ejecutable no es configurable. No hay programación, cifrado, retención, respaldo incremental, historial visible de resultados ni restauración desde la aplicación. La restauración debe ejecutarse y comprobarse externamente en una base aislada.

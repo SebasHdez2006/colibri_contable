@@ -599,7 +599,7 @@ Lista de verificación de todas las pruebas ejecutables sobre el prototipo, orga
 | NF-05 | Fechas y zona horaria | NF | `LocalDate`/`LocalDateTime` consistentes; verificar que no haya corrimientos de día |
 | NF-06 | Precisión monetaria | NF | `BigDecimal`/`NUMERIC(18,2)`; un centavo descuadra y no contabiliza **[Auto]** |
 | NF-07 | Impresión | NF | Comprobante y reportes imprimen con membrete; PDF legible |
-| NF-08 | Arranque en frío | NF | `Iniciar-Colibri.ps1` compila si falta build; errores fatales en diálogo y `%LOCALAPPDATA%\Colibri\logs` |
+| NF-08 | Arranque en frío | NF | `Iniciar-Colibri.ps1` (dev) compila si falta build; `ABRIR-COLIBRI.bat` (paquete portable) prepara la base con initdb+Flyway en la primera ejecución; errores fatales en diálogo y `%LOCALAPPDATA%\Colibri\logs` |
 | NF-09 | Scripts de escenario | A | `run-colibri-complete.ps1 -Reset` carga el anexo L de forma idempotente **[Auto: semillasCoincidenConCasoDYSonIdempotentes]** |
 | NF-10 | Datos demo vs reales | A | La semilla demo solo se activa con bandera explícita **[Auto: AppContextTest]** |
 

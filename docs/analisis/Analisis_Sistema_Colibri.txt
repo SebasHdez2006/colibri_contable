@@ -15,7 +15,9 @@ Restricción ............ Una instancia de aplicación por equipo; no es un
                          sistema web ni un servicio multiusuario de red.
 
 La frontera incluye la aplicación Java, la base local, los scripts de instalación,
-los reportes exportados y los archivos de configuración/recuperación del usuario.
+el paquete portable de distribución (`scripts/Crear-Paquete-Portable.ps1` y
+`scripts/portable/`), los reportes exportados y los archivos de
+configuración/recuperación del usuario.
 Quedan fuera Hacienda y la emisión oficial de DTE, bancos, servicios cloud,
 infraestructura de distribución de software y los procedimientos manuales de
 restauración, revisión fiscal y conciliación documental.
@@ -47,9 +49,17 @@ Entradas de Contador por las vistas JavaFX:
 
 Entradas técnicas y de entorno:
 - Propiedades de conexión en `%USERPROFILE%\.colibri\application.local.properties`.
-- Migraciones SQL Flyway `V1`–`V28` y recursos de interfaz/marca empaquetados.
+- Migraciones SQL Flyway `V1`–`V30` y recursos de interfaz/marca empaquetados.
 - Base PostgreSQL local. `setup-postgres.ps1` crea el rol y las bases `colibri`
   y `colibri_test`; el puerto del entorno documentado es 5434, configurable.
+- Paquete portable de distribución: `dist\Colibri-Portable.zip` generado por
+  `Crear-Paquete-Portable.ps1`, que embebe un runtime Java recortado
+  (`runtime\bin\javaw.exe`), los binarios de PostgreSQL 18 (`pgsql\`) y la
+  aplicación compilada (`app\`). `ABRIR-COLIBRI.bat` ejecuta
+  `scripts\portable\Iniciar-Colibri.ps1`, que crea la base en
+  `%LOCALAPPDATA%\Colibri\pgsql\data` (initdb + Flyway), arranca el motor en el
+  puerto 5434 (`COLIBRI_PG_PORT` lo cambia) y lanza la aplicación con la semilla
+  de demostración. No requiere instalación previa en el equipo receptor.
 - CSV de líneas de partidas para la creación de borradores. No se importan ni
   validan DTE oficiales.
 - Opcionalmente, semilla de demostración cuando la propiedad o variable de
@@ -140,7 +150,9 @@ Soporte Técnico:
 
 PostgreSQL local:
 - Provee almacenamiento relacional; Flyway aplica el esquema y JDBC accede a
-  los datos mediante repositorios.
+  los datos mediante repositorios. En el paquete portable el motor es el
+  PostgreSQL incluido en `pgsql\` y sus datos viven en
+  `%LOCALAPPDATA%\Colibri\pgsql\data`, fuera del directorio del programa.
 
 3. ARQUITECTURA Y COMPONENTES
 
@@ -163,7 +175,7 @@ que escriben datos usan transacciones JDBC.
   doble antes de contabilizar.
 - Transacciones para aplicar operaciones relacionadas de forma atómica y
   restricciones referenciales en PostgreSQL.
-- Migraciones Flyway versionadas de V1 a V28.
+- Migraciones Flyway versionadas de V1 a V30.
 - Hash de contraseñas PBKDF2-HMAC-SHA256 con sal; la configuración de conexión
   se conserva fuera del código fuente.
 - El bootstrap no debe sustituir información administrada; la semilla demo se
@@ -176,7 +188,10 @@ que escriben datos usan transacciones JDBC.
 - DTE: se registran documentos internos y datos simulados; no se firma, valida
   ni transmite documentación ante Hacienda.
 - Despliegue: escritorio local, una instancia por equipo; sin web, red
-  multiusuario, nube, bancos ni multimoneda.
+  multiusuario, nube, bancos ni multimoneda. La distribución al usuario final
+  es un paquete portable autocontenido (runtime Java, PostgreSQL y aplicación
+  en un zip); no hay instalador con asistente, firma digital, actualización
+  automática ni soporte para varios usuarios simultáneos en red.
 - Fiscal: tasas y perfiles son configurables. No hay prorrata automática de IVA
   mixto, cálculo legal integral de nómina, cálculo anual completo de ISR,
   impuesto diferido ni notas dentro del prototipo.
@@ -198,6 +213,10 @@ de seguridad antes de utilizarse para operaciones reales.
 
 README.md: instalación, ejecución, módulos, dependencias y funciones.
 MANUAL_DE_USO_COLIBRI.md: operación por pantalla con límites explícitos.
+MANUAL_COMPRAS_VENTAS_INVENTARIO.md: compras, ventas e inventario con los
+asientos reales que genera el sistema.
+Crear-Paquete-Portable.ps1 y scripts/portable/: empaquetado portable de
+distribución (LEEME.txt del destinatario incluido).
 CasosDeUso.md: operaciones del Contador.
 CasosDeUso_SoporteTecnico.md: administración y continuidad.
 ESCENARIO_EJERCICIO_CONTABLE_COMPLETO.md: datos y recorrido de demostración.

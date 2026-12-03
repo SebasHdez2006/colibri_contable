@@ -74,9 +74,25 @@ Los módulos principales son:
 | Jackson | 2.22.3 | JSON interno |
 | JUnit, Testcontainers y TestFX | configurados en el POM | Pruebas |
 
-Flyway aplica las migraciones **V1 a V28** al arrancar. `V24` incorpora cuentas y planes de referencia, `V25` crea el kárdex de movimientos de licencias, `V26` agrega el vencimiento de la clave temporal, `V27` la descripción y el uso del centro de costo, y `V28` reconstruye el historial del kárdex.
+Flyway aplica las migraciones **V1 a V30** al arrancar. `V24` incorpora cuentas y planes de referencia, `V25` crea el kárdex de movimientos de licencias, `V26` agrega el vencimiento de la clave temporal, `V27` la descripción y el uso del centro de costo, `V28` reconstruye el historial del kárdex, `V29` aplica correcciones de la auditoría y `V30` agrega notas de ajuste a documentos.
 
 ## Requisitos y configuración local
+
+### Paquete portable (recomendado para usuarios finales)
+
+Colibrí puede distribuirse como un paquete **autocontenido que no requiere instalar Java ni PostgreSQL**: incluye un runtime Java recortado, los binarios de PostgreSQL 18 y la aplicación compilada.
+
+1. Desde el repositorio, genere el paquete con `scripts\Crear-Paquete-Portable.ps1` (agregue `-ConZip` para producir `dist\Colibri-Portable.zip` listo para subir a Google Drive u otro medio).
+2. El destinatario descomprime el zip y hace **doble clic en `ABRIR-COLIBRI.bat`**. La primera ejecución prepara sola la base de datos local (`initdb` + migraciones Flyway) y tarda 1–2 minutos; las siguientes veces abre directo. Las instrucciones para el destinatario están en `scripts\portable\LEEME.txt`.
+3. Los datos quedan en `%LOCALAPPDATA%\Colibri\` del equipo del usuario y el motor interno usa el puerto **5434** por defecto (cambiable con la variable `COLIBRI_PG_PORT`). No necesita internet ni permisos de administrador.
+4. El paquete arranca con la semilla de demostración (usuarios `contador`/`Colibri2026!` y `soporte`/`Soporte2026!`, ejercicio 2026 con sus períodos).
+
+Limitaciones del modo portable:
+
+- El respaldo manual de Soporte Técnico sigue buscando `pg_dump` en la ruta fija `C:\Program Files\PostgreSQL\18\bin\pg_dump.exe`; en un equipo sin PostgreSQL instalado esa función no está disponible (los binarios del paquete están en `pgsql\bin`, pero la ruta del código no es configurable).
+- Es una sola instancia por equipo; no es un sistema multiusuario de red.
+
+### Desarrollo local (repositorio)
 
 1. Instalar JDK 25 y PostgreSQL 18.
 2. Copiar `application.local.properties.example` a `%USERPROFILE%\.colibri\application.local.properties` y ajustar las credenciales.
@@ -108,6 +124,7 @@ También están disponibles estos flujos:
 - `scripts\run-colibri.ps1`: compila, migra y abre la aplicación con consola visible. `-Reset` reemplaza los datos operativos por la semilla del Anexo L; úselo sólo sobre una base de demostración.
 - `scripts\run-colibri-complete.ps1 -Reset`: carga y verifica el ejercicio contable integral mediante los scripts SQL; también elimina datos operativos existentes.
 - `scripts\Iniciar-Colibri.ps1`: lanzador de usuario final que usa `Colibri.bat`. `scripts\Colibri.vbs` lo ejecuta sin consola en ningún momento y `scripts\Colibri.cmd` conserva la consola visible.
+- `scripts\Crear-Paquete-Portable.ps1`: genera `dist\Colibri\` (o `dist\Colibri-Portable.zip` con `-ConZip`), el paquete autocontenido descrito en *Requisitos y configuración local*. `scripts\portable\` contiene el lanzador, el `LEEME.txt` del destinatario y el script de arranque que copia al paquete.
 
 Las pruebas pueden usar la base separada configurando:
 
@@ -129,6 +146,7 @@ La documentación se organiza por tema dentro de `docs/`:
 | Documento | Propósito |
 |---|---|
 | `docs/manual/MANUAL_DE_USO_COLIBRI.md` | Manual operativo por pantalla: flujos, alternativas y límites. |
+| `docs/manual/MANUAL_COMPRAS_VENTAS_INVENTARIO.md` | Guía de compras, ventas e inventario: plantillas, asientos generados y métodos de costeo reales. |
 | `docs/casos-de-uso/CasosDeUso.md` | Casos de uso reales del rol Contador, con límites explícitos del prototipo. |
 | `docs/casos-de-uso/CasosDeUso_SoporteTecnico.md` | Casos de uso reales del rol Soporte Técnico. |
 | `docs/analisis/Analisis_Sistema_Colibri.txt` | Análisis del sistema: frontera, entradas, procesos, salidas, actores y límites. |

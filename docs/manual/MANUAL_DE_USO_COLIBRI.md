@@ -25,6 +25,14 @@ Colibrí es un sistema contable de escritorio para **Soluciones Empresariales Co
 
 Colibrí es una aplicación de escritorio local; no hay sitio web al que ingresar.
 
+**Si recibió el paquete portable** (`Colibri-Portable.zip`, la forma de distribución para usuarios finales):
+
+1. Descomprima el zip en una carpeta y haga **doble clic en `ABRIR-COLIBRI.bat`**. El paquete ya incluye el motor Java y la base de datos; **no hay que instalar nada**.
+2. La primera ejecución tarda 1–2 minutos: una ventana negra muestra el avance mientras se prepara la base de datos local (después abre directo). Los datos quedan en `%LOCALAPPDATA%\Colibri\`.
+3. Si el puerto 5434 está ocupado por otro programa, cierre ese programa y reintente (el puerto se puede cambiar con la variable `COLIBRI_PG_PORT`).
+
+**Si trabaja desde el repositorio** (desarrollo):
+
 1. Ejecute el lanzador de usuario final **`Colibri.vbs`** (sin consola) o **`Colibri.cmd`** (consola visible) desde la raíz del proyecto. Ambos llaman a `scripts\Iniciar-Colibri.ps1`, que compila solo si falta el build y registra errores en `%LOCALAPPDATA%\Colibri\logs`.
 2. Espere el splash y la pantalla **Acceso al sistema**.
 3. Si el arranque falla (base de datos apagada, credenciales incorrectas), el error se muestra en un cuadro de diálogo y queda registrado en el log del lanzador.
@@ -554,6 +562,8 @@ Rol separado que administra usuarios, base de datos, entorno y monitoreo. No acc
 - **Generar respaldo** pide confirmación y crea una copia con `pg_dump` (ruta fija `C:\Program Files\PostgreSQL\18\bin\pg_dump.exe`); el aviso muestra la ruta del archivo.
 
 > Es un respaldo **manual**: no hay programación, cifrado, incremental ni restauración desde la interfaz.
+>
+> **En el paquete portable** este botón no funciona en equipos sin PostgreSQL instalado: el `pg_dump` del paquete está en `pgsql\bin\`, pero el código busca solo la ruta fija anterior. Si necesita respaldos, instale PostgreSQL 18 en esa ruta o copie la base manualmente desde `%LOCALAPPDATA%\Colibri\pgsql\data` con la aplicación cerrada.
 
 ### 10.3 Entorno
 
@@ -631,7 +641,7 @@ Colibrí es un **prototipo académico de escritorio**. Estas son sus fronteras r
 - **No comparta su sesión ni la deje abierta:** expira a los 15 minutos y la estación es compartida.
 - **Guarde el código de recuperación nuevo** que muestra el flujo de recuperación: el anterior queda invalidado.
 - **La clave temporal de soporte vence a las 24 horas** y obliga a definir una clave propia al entrar; entréguela por canal seguro y no la comparta.
-- **El respaldo es manual:** depende de `pg_dump` en ruta fija; no hay restauración desde la interfaz, ni programación, ni cifrado. Los scripts `-Reset` de `scripts/` reemplazan datos operativos: úselos solo sobre bases de demostración.
+- **El respaldo es manual:** depende de `pg_dump` en ruta fija (no disponible en el paquete portable sin PostgreSQL instalado); no hay restauración desde la interfaz, ni programación, ni cifrado. Los scripts `-Reset` de `scripts/` reemplazan datos operativos: úselos solo sobre bases de demostración.
 - **Monitoreo no es el log de la app:** lee la tabla `log_tecnico`, que se siembra con datos de demostración si está vacía.
 
 ---

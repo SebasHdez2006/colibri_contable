@@ -12,6 +12,8 @@ Para reemplazar los datos operativos por este escenario ejecute:
 
 `-Reset` conserva las cuentas `contador` y `soporte`, pero borra la operación, los documentos y los catálogos de la base. Para cargar y verificar sin abrir JavaFX use `-SoloDatos`. El cargador compila, migra, incorpora el catálogo de referencia, el Anexo L y la ampliación integral; por último ejecuta las verificaciones SQL incluidas para el escenario. Esa carga es destructiva para los datos operativos y no sustituye la validación contable o fiscal de una empresa real.
 
+> **Paquete portable:** el `Colibri-Portable.zip` de distribución ya incluye estos datos de demostración (semilla activada con `COLIBRI_SEED_DEMO=true` en el lanzador); el usuario final no necesita ejecutar `-Reset`.
+
 ## Empresa y momento contable
 
 El ejercicio conserva el historial del Anexo L hasta octubre. Enero a septiembre están cerrados, octubre está en revisión y noviembre está abierto para operar. Esto permite revisar períodos ya bloqueados, consultar ajustes en revisión y capturar operaciones actuales sin tener que cambiar fechas.

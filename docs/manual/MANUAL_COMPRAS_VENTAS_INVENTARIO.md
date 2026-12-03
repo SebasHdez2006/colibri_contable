@@ -3,6 +3,8 @@
 Guía práctica para registrar **compras**, **ventas** y **movimientos de inventario** en Colibrí, con los asientos que el sistema genera realmente y las normas que los rigen.
 
 > **Alcance.** Este manual cubre el rol **Contador**. Los documentos que emite el sistema son **registros internos de demostración**: Colibrí **no emite DTE oficiales** ni genera declaraciones tributarias. Los libros de IVA son auxiliares sujetos a revisión.
+>
+> **Cómo se ejecuta.** El sistema se distribuye como **paquete portable autocontenido** (`Colibri-Portable.zip`): el usuario final descomprime y hace doble clic en `ABRIR-COLIBRI.bat`, sin instalar Java ni PostgreSQL. Los datos quedan en `%LOCALAPPDATA%\Colibri\`. El acceso de demostración es `contador` / `Colibri2026!` (detalle en `MANUAL_DE_USO_COLIBRI.md` §1.1 y `README.md`).
 
 ---
 
