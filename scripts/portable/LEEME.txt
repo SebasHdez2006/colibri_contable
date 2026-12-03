@@ -1,0 +1,44 @@
+============================================================
+  COLIBRI - Sistema Contable (version portable)
+============================================================
+
+CÓMO ABRIRLO (2 clics en total)
+------------------------------------------------------------
+1. Descomprima este zip en una carpeta (ej. Escritorio\Colibri).
+   Puede usar "Extraer todo" del Explorador de Windows.
+2. Abra la carpeta y haga DOBLE CLIC en  ABRIR-COLIBRI.bat
+
+La primera vez tarda 1-2 minutos: el programa prepara solo su base
+de datos interna (no hay que instalar nada). Las siguientes veces
+abre directo.
+
+ACCESO
+------------------------------------------------------------
+  Usuario:     contador
+  Contrasena:  Colibri2026!
+
+  (Tambien existe el usuario de soporte:
+   soporte / Soporte2026!)
+
+DÓNDE QUEDAN LOS DATOS
+------------------------------------------------------------
+Todo se guarda en su equipo, en:
+  %LOCALAPPDATA%\Colibri\
+No necesita internet ni ninguna instalacion.
+
+Si descomprime el zip en OTRA carpeta o en otro equipo, los datos
+siguen guardados donde se creo la primera vez.
+
+SI ALGO SALE MAL
+------------------------------------------------------------
+- La ventana negra muestra el avance; los errores quedan en:
+    %LOCALAPPDATA%\Colibri\logs\
+- Si el puerto 5434 esta ocupado por otro programa, ciérrelo
+  y vuelva a intentar.
+- Para reportar un problema, envie la carpeta logs completa.
+
+NOTAS
+------------------------------------------------------------
+- La base de datos es local y privada de este equipo.
+- La version incluye datos de demostracion del ejercicio
+  contable (contratos, licencias, planilla del caso).

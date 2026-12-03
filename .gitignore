@@ -65,3 +65,6 @@ cp-desktop.txt
 /.kiro/
 /.continue/
 /scripts/gen_catalogo.py
+
+# Paquete portable generado (scripts/Crear-Paquete-Portable.ps1)
+/dist/
