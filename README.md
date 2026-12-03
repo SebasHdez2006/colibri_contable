@@ -84,7 +84,7 @@ Colibrí puede distribuirse como un paquete **autocontenido que no requiere inst
 
 1. Desde el repositorio, genere el paquete con `scripts\Crear-Paquete-Portable.ps1` (agregue `-ConZip` para producir `dist\Colibri-Portable.zip` listo para subir a Google Drive u otro medio).
 2. El destinatario descomprime el zip y hace **doble clic en `ABRIR-COLIBRI.bat`**. La primera ejecución prepara sola la base de datos local (`initdb` + migraciones Flyway) y tarda 1–2 minutos; las siguientes veces abre directo. Las instrucciones para el destinatario están en `scripts\portable\LEEME.txt`.
-3. Los datos quedan en `%LOCALAPPDATA%\Colibri\` del equipo del usuario y el motor interno usa el puerto **5434** por defecto (cambiable con la variable `COLIBRI_PG_PORT`). No necesita internet ni permisos de administrador.
+3. Los datos quedan en `%LOCALAPPDATA%\Colibri\` del equipo del usuario y el motor interno usa el puerto **5434** por defecto (cambiable con la variable `COLIBRI_PG_PORT`). No necesita internet ni permisos de administrador. Al cerrar la aplicación, el lanzador también detiene el motor de base de datos embebido: desinstalar es borrar la carpeta del programa (y `%LOCALAPPDATA%\Colibri\` si se quieren eliminar los datos).
 4. El paquete arranca con la semilla de demostración (usuarios `contador`/`Colibri2026!` y `soporte`/`Soporte2026!`, ejercicio 2026 con sus períodos).
 
 Limitaciones del modo portable:
@@ -147,6 +147,8 @@ La documentación se organiza por tema dentro de `docs/`:
 |---|---|
 | `docs/manual/MANUAL_DE_USO_COLIBRI.md` | Manual operativo por pantalla: flujos, alternativas y límites. |
 | `docs/manual/MANUAL_COMPRAS_VENTAS_INVENTARIO.md` | Guía de compras, ventas e inventario: plantillas, asientos generados y métodos de costeo reales. |
+| `docs/manual/MANUAL_CONTRASENAS_USUARIOS.md` | Credenciales iniciales, reglas de contraseña, bloqueo, recuperación y clave temporal. |
+| `docs/manual/GUA_INICIO_PORTABLE.md` | Ciclo de vida del paquete portable: generación, distribución, primera ejecución, soporte y límites. |
 | `docs/casos-de-uso/CasosDeUso.md` | Casos de uso reales del rol Contador, con límites explícitos del prototipo. |
 | `docs/casos-de-uso/CasosDeUso_SoporteTecnico.md` | Casos de uso reales del rol Soporte Técnico. |
 | `docs/analisis/Analisis_Sistema_Colibri.txt` | Análisis del sistema: frontera, entradas, procesos, salidas, actores y límites. |

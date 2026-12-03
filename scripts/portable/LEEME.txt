@@ -20,6 +20,19 @@ ACCESO
   (Tambien existe el usuario de soporte:
    soporte / Soporte2026!)
 
+Al cerrar la aplicacion (la X de la ventana) la base de datos interna
+tambien se detiene sola: no quedan procesos ni ventanas ocultas.
+
+CÓMO DESINSTALAR (borrar todo)
+------------------------------------------------------------
+1. Cierre Colibri si esta abierto.
+2. Borre la carpeta donde descomprimio el zip (ej. Escritorio\Colibri).
+3. Si quiere borrar tambien los datos contables, borre:
+     %LOCALAPPDATA%\Colibri
+   (alli estan la base de datos y los registros; si la conserva y
+   vuelve a abrir el programa, retomara donde quedo).
+Listo: no queda nada instalado en el equipo.
+
 DÓNDE QUEDAN LOS DATOS
 ------------------------------------------------------------
 Todo se guarda en su equipo, en:

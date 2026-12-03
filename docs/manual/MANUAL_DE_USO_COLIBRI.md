@@ -30,6 +30,7 @@ Colibrí es una aplicación de escritorio local; no hay sitio web al que ingresa
 1. Descomprima el zip en una carpeta y haga **doble clic en `ABRIR-COLIBRI.bat`**. El paquete ya incluye el motor Java y la base de datos; **no hay que instalar nada**.
 2. La primera ejecución tarda 1–2 minutos: una ventana negra muestra el avance mientras se prepara la base de datos local (después abre directo). Los datos quedan en `%LOCALAPPDATA%\Colibri\`.
 3. Si el puerto 5434 está ocupado por otro programa, cierre ese programa y reintente (el puerto se puede cambiar con la variable `COLIBRI_PG_PORT`).
+4. Al cerrar la ventana de la aplicación, la base de datos interna **también se detiene sola**: no quedan procesos corriendo ni archivos bloqueados.
 
 **Si trabaja desde el repositorio** (desarrollo):
 

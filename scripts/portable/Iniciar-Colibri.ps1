@@ -155,3 +155,20 @@ $proc = Start-Process -FilePath $javaw -ArgumentList $argumentos `
     -WorkingDirectory $root -PassThru
 $proc.WaitForExit()
 Log "Colibrí cerrado."
+
+# Detiene el motor de base de datos embebido: si quedara corriendo, postgres.exe
+# seguiría usando archivos dentro de la carpeta del programa y Windows impediría
+# borrarla (la "desinstalación" del paquete portable es eliminar carpetas).
+# Se invoca por cmd /c con salida a archivo por la misma razón que el arranque:
+# una canalización de PowerShell dejaría un pipe abierto heredado por postgres.
+if (Test-Path (Join-Path $pgData "PG_VERSION")) {
+    Log "Deteniendo el motor de base de datos interno..."
+    $pgCtlExe = Join-Path $pgBin "pg_ctl.exe"
+    $stopLog = Join-Path (Split-Path $pgData) "pg_ctl_stop.log"
+    & cmd /c "`"$pgCtlExe`" -D `"$pgData`" -m fast -w -t 30 stop >> `"$stopLog`" 2>&1"
+    if ($LASTEXITCODE -eq 0) {
+        Log "Motor de base de datos detenido."
+    } else {
+        Log "Aviso: no se pudo detener el motor de base de datos (código $LASTEXITCODE). Detalle en $stopLog" "WARN"
+    }
+}
